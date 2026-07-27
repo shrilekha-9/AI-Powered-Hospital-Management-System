@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/premium.css?v=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- QR Code Generator library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- html2pdf for export functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <!-- Theme Toggle (can be added to nav) -->
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-card" id="main-nav" style="border-radius: 0; padding: 1rem 2rem;">
+        <a href="#" class="nav-brand" style="font-weight: 800; font-size: 1.5rem;">
+            <span class="brand-icon" style="color: var(--primary-color);">✚</span> <span class="text-gradient-premium">IntelliCare</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+            <!-- Populated by app.js updateNav() -->
+        </div>
+        <button id="theme-toggle" class="btn-premium-outline" style="margin-left: 1rem;">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container" id="app">
+        <!-- Dynamic content injected here via JS -->
+    </main>
+
+    <!-- Emergency SOS Button -->
+    <div class="fab-sos" id="sos-btn" onclick="triggerSOS()" title="Emergency SOS" style="display: none;">
+        <i class="fas fa-ambulance"></i>
+    </div>
+
+    <script src="js/api.js?v=4"></script>
+    
+    <!-- Include new modular components here before app.js -->
+    <script src="js/components/DashboardOverview.js"></script>
+    <script src="js/components/ProfileComponent.js"></script>
+    <script src="js/components/AiAssistant.js"></script>
+    <script src="js/components/AppointmentsComponent.js"></script>
+    <script src="js/components/ClinicalTimeline.js"></script>
+    <script src="js/components/BillingAndPrescriptions.js"></script>
+    <script src="js/components/Analytics.js"></script>
+    
+    <script src="js/admin_components/AdminEnterpriseFeatures.js"></script>
+    <script src="js/admin_components/OperationsEnterpriseFeatures.js"></script>
+    <script src="js/doctor_components/DoctorEnterpriseFeatures.js"></script>
+    <script src="js/patient_components/PatientEnterpriseFeatures.js?v=2"></script>
+    <script src="js/app.js?v=5"></script>
+    
+    <script>
+        // Theme toggle logic
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('theme-toggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
+        
+        function triggerSOS() {
+            alert('SOS Activated! Calling emergency contacts and dispatching ambulance to your location.');
+        }
+    </script>
+</body>
+</html>
